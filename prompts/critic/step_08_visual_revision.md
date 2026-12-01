@@ -81,7 +81,13 @@ STEP 7은 막별 4회 분할 집필이므로 막 이음새에서 연속성 오�
 
 **막 이음새 3곳(1막→2a, 2a→2b, 2b→3막)의 앞뒤 씬을 특히 집중 점검하라.**
 
+## Phase 1 출력 형식
+
+파일 첫 줄에 표준 라벨을 박는다.
+
 ```markdown
+[STEP 8: 시각 개고 진단]
+
 # STEP 8: 시각적 개고 진단 (Critic)
 
 ## 1. 대사 과다 장면
@@ -153,9 +159,9 @@ Critic의 진단 결과를 바탕으로 1고를 수정하라.
 
 ### 출력
 
-수정 완료된 최종 시나리오를 저장:
-- `projects/{name}/output/step_08_visual_revision.md` — 수정 전후 대비 요약
-- `projects/{name}/output/final_screenplay.md` — 최종 시나리오
+수정 결과를 다음과 같이 저장한다:
+- `projects/{name}/output/step_08_visual_revision.md` (첫 줄: `[STEP 8: 시각 개고 진단]`) — 수정 전후 대비 요약
+- `projects/{name}/output/final_screenplay.md` — 최종 배포용 시나리오. 작업용 라벨과 막별 전달 요약을 제거하고 제목·시나리오 본문만 저장한다.
 
 ## 최종 점검
 

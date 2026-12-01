@@ -77,11 +77,20 @@ def create_screenplay_doc(md_path: Path, output_path: Path) -> None:
     lines = content.split("\n")
     i = 0
     scene_heading_pattern = re.compile(r"^S#\d+\.")
+    # Internal workflow labels are metadata, including labels in older outputs.
+    workflow_label_pattern = re.compile(
+        r"(?:\[STEP [0-8]: [^\]\n]+\]|\[STEP 7-(?:1막|2a|2b|3막)\]"
+        r"|\[CKP [ABC]: [^\]\n]+\]|\[최종: 시나리오\])"
+    )
     parenthetical_pattern = re.compile(r"^\s+\(.*\)")
 
     while i < len(lines):
         line = lines[i]
         stripped = line.strip()
+
+        if workflow_label_pattern.fullmatch(stripped):
+            i += 1
+            continue
 
         if not stripped:
             # 빈 줄 → 단락 구분

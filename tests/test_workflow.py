@@ -49,6 +49,19 @@ class ProjectTests(unittest.TestCase):
 
 
 class ExportTests(unittest.TestCase):
+    def test_internal_labels_are_omitted_but_bracketed_action_survives(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / 'script.md'
+            output = Path(temp) / 'script.docx'
+            source.write_text(
+                '[최종: 시나리오]\n# 제목\n[STEP 7: 1고 합본]\n'
+                '[STEP 7-1막]\nS#1. 방 / 낮\n[휴대폰 화면] 문이 열렸다.\n'
+                '[STEP 7-2a]\nS#2. 거리 / 낮\n', encoding='utf-8')
+            md_to_docx.create_screenplay_doc(source, output)
+            text = [p.text for p in Document(output).paragraphs if p.text]
+            self.assertEqual(text, ['제목', 'S#1. 방 / 낮',
+                                    '[휴대폰 화면] 문이 열렸다.', 'S#2. 거리 / 낮'])
+
     def test_prompt_dialogue_uses_left_indentation(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / 'script.md'

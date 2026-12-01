@@ -149,6 +149,24 @@ To resume in a later session:
 Resume the workflow for my-project from its saved state.
 ```
 
+### Choose alternatives and provide a style sample
+
+STEP 2 proposes midpoint alternatives, STEP 3 proposes motif combinations, and STEP 4
+proposes antagonist motivations. At Checkpoint A/B, choosing an option that is not yet
+reflected in the deliverables triggers revisions, a new Critic review, and renewed human
+approval before proceeding.
+
+Optionally place a style sample at `projects/my-project/input/style.md` and add this to the configuration:
+
+```yaml
+style_reference: "style.md"
+```
+
+STEP 7 uses it as a reference for sentence length, rhythm, and action-line density.
+Korean screenplay formatting takes precedence. Leave the field empty to use the default
+workflow. Auxiliary quality assessments inform recommendations; they are not added to
+the core checklist's pass/rework decision.
+
 ### Run and review an evaluation
 
 Once the STEP 0–2 deliverables are ready, ask:
