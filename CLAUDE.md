@@ -200,3 +200,13 @@ projects/{name}/state.json           → 진행 상태
 projects/{name}/input/               → 입력 파일
 projects/{name}/output/              → 산출물
 ```
+
+
+### STEP 5 선택적 사실 조사
+
+`prompts/writer/step_05_treatment.md`의 외부 조사 절차와 `docs/research.md`를 따른다.
+사용자가 선택했을 때만 `scripts/research.py --provider youcom`으로 실행한다.
+API 키는 `YOUCOM_API_KEY` 환경변수로만 사용한다. 키 없음/실패 시 Writer는
+내장 지식으로 계속 진행하되 미검증으로 표시한다. API 응답 자체를 사실 확정으로
+취급하지 않는다. 국가·시대·주장별 근거를 검토하고 체크포인트 C에서 미확인 사항을
+사용자에게 제시한다. 조사 때문에 승인 단계를 건너뛰지 않는다.

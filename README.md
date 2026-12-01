@@ -1,5 +1,7 @@
 # Synopsis to Screenplay Workflow Engine
 
+**한국어** | [English](README.en.md)
+
 시놉시스를 장편 영화 시나리오로 전환하는 멀티 에이전트 워크플로우 엔진.
 
 1\~3페이지 분량의 시놉시스를 입력받아, 사전 분석(비평) → 막 구조 → 비트시트 → 트리트먼트(15\~25페이지) → 초고(55\~70페이지)까지, 한국어 장편 영화 시나리오(90분, 70\~85씬)를 단계적으로 산출합니다. Claude Code에 최적화되어 있으나, Cursor, Windsurf 등 AI 코딩 도구나 ChatGPT, Claude 웹/앱에서 프롬프트를 직접 실행해도 사용할 수 있습니다.
@@ -99,6 +101,21 @@ projects/                            # 프로젝트별 작업 디렉토리 (.git
 
 ## Quick Start
 
+### 0. Python 환경 준비
+
+저장소 루트에서 실행합니다 (클라우드/Linux/macOS 기준).
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install python-docx==1.2.0
+```
+
+Windows에서는 `py -m venv .venv` 후 `.venv\Scripts\Activate.ps1`로 활성화합니다.
+초기화는 표준 라이브러리만 사용하며, `python-docx`는 Word 변환 및 테스트에 필요합니다.
+이 저장소에는 웹 서버나 자동 LLM API 실행기가 없습니다. API 키 없이 유틸리티를
+실행할 수 있고, 작품 생성·평가에는 별도의 LLM 대화 환경이 필요합니다.
+
 ### 1. 프로젝트 초기화
 
 ```bash
@@ -109,12 +126,19 @@ python scripts/init_project.py my-project
 
 `projects/my-project/config.yaml`을 편집하여 제목, 장르, 톤 등을 설정하고, `projects/my-project/input/`에 시놉시스 파일을 배치합니다.
 
+처음에는 `synopsis.md` 같은 UTF-8 텍스트 파일을 권장합니다.
+`config.yaml`의 `synopsis_file: "synopsis.md"`와 실제 파일명을 맞추고,
+`title`, `source_format`(예: `original`), `genre`, `tone`, `theme_direction`을 입력합니다.
+프로젝트 이름에는 경로(`/`, `\`, `..`)를 쓰지 않습니다. 기존 프로젝트는 덮어쓰지 않습니다.
+
 ### 3. 워크플로우 실행
 
 Claude Code 세션에서:
 
 ```
-이 프로젝트의 워크플로우를 시작해 주세요.
+projects/my-project/config.yaml과 state.json을 읽고,
+prompts/orchestrator.md에 따라 my-project의 STEP 0부터 시작해 주세요.
+체크포인트에서는 Critic 리뷰를 제시하고 제 승인을 기다려 주세요.
 ```
 
 이전 세션에서 이어서 작업하려면:
@@ -123,12 +147,42 @@ Claude Code 세션에서:
 워크플로우 이어서 진행해 주세요.
 ```
 
+### 평가 실행 및 확인
+
+STEP 0~2 산출물이 준비되면 다음과 같이 요청합니다.
+
+```text
+prompts/critic/system.md와 prompts/critic/checkpoint_a.md를 읽고,
+projects/my-project/output/의 STEP 0~2 산출물을 평가해 주세요.
+각 판정에 파일명과 근거를 붙이고 checkpoint_A_review.md에 저장해 주세요.
+필수 입력이 없으면 평가를 멈추고 누락된 파일을 알려 주세요.
+```
+
+B는 STEP 3~4, C는 STEP 5~6 완료 후 같은 방식으로 실행합니다.
+평가는 숫자 총점이 아닌 `pass`, `conditional_pass`, `rework_needed`입니다.
+Critic 결과와 사람의 승인은 별개이며 자동으로 다음 단계로 진행하지 않습니다.
+평가 기준의 한계와 개선 제안은 [품질 점검 보고서](docs/quality-review.md)를 참고하세요.
+
+### 선택 기능: STEP 5 사실 조사
+
+직업·시대·법률 등의 사실 근거가 필요하면 [외부 조사 사용법](docs/research.md)을 참고하세요.
+You.com 연동은 선택 사항이며 별도 Python 패키지는 필요하지 않습니다.
+API 키가 없거나 요청이 실패해도 미검증 상태를 표시하고 기존 LLM 작업을 계속합니다.
+
 ### 4. 최종 산출물 변환
 
 ```bash
-pip install python-docx
 python scripts/md_to_docx.py projects/my-project/output/final_screenplay.md
 ```
+
+### 개발 검증
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+임시 디렉터리에서 초기화, 경로 검증, 기존 파일 보호, Word 문서 규격과 대사 서식을 검사합니다.
+실제 LLM 평가의 일관성이나 창작 품질을 검증하는 테스트는 아닙니다.
 
 ## Theoretical Foundations
 
