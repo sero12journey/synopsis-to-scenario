@@ -34,6 +34,8 @@ def create_screenplay_doc(md_path: Path, output_path: Path) -> None:
 
     # 페이지 설정 (A4, 한국 시나리오 여백)
     section = doc.sections[0]
+    section.page_width = Cm(21)
+    section.page_height = Cm(29.7)
     section.top_margin = Cm(2.5)
     section.bottom_margin = Cm(2.5)
     section.left_margin = Cm(3.0)
@@ -75,7 +77,6 @@ def create_screenplay_doc(md_path: Path, output_path: Path) -> None:
     lines = content.split("\n")
     i = 0
     scene_heading_pattern = re.compile(r"^S#\d+\.")
-    char_name_pattern = re.compile(r"^\s{10,}(\S+)")
     parenthetical_pattern = re.compile(r"^\s+\(.*\)")
 
     while i < len(lines):
@@ -109,15 +110,12 @@ def create_screenplay_doc(md_path: Path, output_path: Path) -> None:
             i += 1
             continue
 
-        # 들여쓰기가 많으면 인물명 또는 대사로 판단
+        # STEP 7의 6칸 인물명+대사 및 들여쓴 이어지는 대사를 보존
         leading_spaces = len(line) - len(line.lstrip())
 
-        if leading_spaces >= 16:
+        if leading_spaces >= 6:
             # 대사
             p = doc.add_paragraph(stripped, style="Dialogue")
-        elif leading_spaces >= 10:
-            # 인물명
-            p = doc.add_paragraph(stripped, style="CharacterName")
         else:
             # 지문
             p = doc.add_paragraph(stripped, style="Action")
