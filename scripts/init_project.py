@@ -6,6 +6,7 @@ projects/{project_name}/ 디렉토리를 생성하고
 config.yaml과 state.json 초기 파일을 배치합니다.
 """
 
+import argparse
 import json
 import shutil
 import sys
@@ -17,6 +18,10 @@ ROOT_DIR = SCRIPT_DIR.parent
 
 
 def init_project(project_name: str) -> None:
+    if (not project_name.strip() or project_name in {".", ".."}
+            or any(c in project_name for c in ('/', '\\', '\0'))
+            or Path(project_name).is_absolute()):
+        raise ValueError("프로젝트 이름은 경로가 아닌 하나의 폴더 이름이어야 합니다.")
     project_dir = ROOT_DIR / "projects" / project_name
 
     if project_dir.exists():
@@ -57,8 +62,10 @@ def init_project(project_name: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("사용법: python scripts/init_project.py <project_name>")
-        sys.exit(1)
-
-    init_project(sys.argv[1])
+    parser = argparse.ArgumentParser(description="시나리오 프로젝트 초기화")
+    parser.add_argument("project_name", help="프로젝트 폴더 이름 (예: my-project, 첫-작품)")
+    args = parser.parse_args()
+    try:
+        init_project(args.project_name)
+    except ValueError as exc:
+        parser.error(str(exc))
