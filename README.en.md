@@ -31,7 +31,7 @@ This is an English guide to the project. The workflow prompts and screenplay out
 | **Writer** | Image systems, characters, treatment, scene list, and first draft | 3, 4, 5, 6, 7 |
 | **Critic** | Structural diagnosis, subtext, image consistency, and visual revision | Checkpoints, 8 |
 
-**Design principle:** The Writer does not evaluate its own deliverables. The Critic reviews them first, and a human makes the final decision. This separation is intended to reduce self-confirmation bias.
+**Design principle:** The Writer does not evaluate its own deliverables. The Critic reviews them first, and a human makes the final decision. This separation is intended to reduce self-confirmation bias. Critic reviews run in a separate session (a fresh sub-agent that has not seen the writing process).
 
 ## Workflow Pipeline
 
@@ -42,7 +42,7 @@ STEP 2  [Analyst]  Beat sheet (15 beats, based on Snyder)
         ──── Checkpoint A: Approve the structure ────
 STEP 3  [Writer]   Image system design
 STEP 4  [Writer]   Character redesign
-        ──── Checkpoint B: Approve visual strategy and characters ────
+        ──── Checkpoint B: Automatic check of visual strategy and characters ────
 STEP 5  [Writer]   Treatment (15–20 pages)
 STEP 6  [Writer]   Scene list (70–85 scenes)
         ──── Checkpoint C: Final review before drafting ────
@@ -50,7 +50,7 @@ STEP 7  [Writer]   First draft (55–70 pages, written by act)
 STEP 8  [Critic]   Visual revision (Linda Seger's process)
 ```
 
-At each checkpoint, the Critic reviews the work and a human decides whether to approve it or request revisions.
+At Checkpoints A and C, the Critic reviews the work and a human decides whether to approve it or request revisions. Checkpoint B is an automatic check: if the review is `pass` and the Critic agrees with the recommended options, the workflow notifies you and continues; otherwise it waits for your decision.
 
 ## Project Structure
 
@@ -154,7 +154,9 @@ Resume the workflow for my-project from its saved state.
 STEP 2 proposes midpoint alternatives, STEP 3 proposes motif combinations, and STEP 4
 proposes antagonist motivations. At Checkpoint A/B, choosing an option that is not yet
 reflected in the deliverables triggers revisions, a new Critic review, and renewed human
-approval before proceeding.
+approval before proceeding. If Checkpoint B passes automatically, the recommended
+options are used; you can switch to another option at any time up to Checkpoint C, or ask
+at the start to stop at Checkpoint B.
 
 Optionally place a style sample at `projects/my-project/input/style.md` and add this to the configuration:
 
@@ -181,7 +183,7 @@ If a required input is missing, stop the evaluation and tell me which file is mi
 
 Use the same approach for Checkpoint B after STEP 3–4, and Checkpoint C after STEP 5–6.
 
-Reviews use `pass`, `conditional_pass`, or `rework_needed`, not a numerical total score. A Critic's assessment is separate from human approval; it does not automatically authorize the next step.
+Reviews use `pass`, `conditional_pass`, or `rework_needed`, not a numerical total score. A Critic's assessment is separate from human approval; at Checkpoints A and C it does not automatically authorize the next step (only Checkpoint B proceeds automatically, under the condition above).
 
 See the [quality review report (Korean)](docs/quality-review.md) for limitations and improvement proposals.
 
