@@ -56,7 +56,7 @@ STEP 8  [Critic → Writer]  Visual revision (Linda Seger process)
 - McKee: Image systems must be subliminal — if the audience notices the symbol consciously, it's preaching
 - Action lines: max 3-4 lines
 - Present tense, active voice, strong verbs
-- Show don't tell: "He is lonely" → "He eats a convenience store lunch box alone"
+- 보여주고 설명하지 않는다: 감정 이름 대신 인물의 관계와 처지가 드러나는 관찰 가능한 행동을 쓴다.
 
 ## Core Analysis Framework (STEP 0)
 
@@ -195,6 +195,7 @@ prompts/orchestrator.md              → 전체 실행 흐름
 prompts/{agent}/system.md            → 에이전트 페르소나
 prompts/{agent}/step_XX_*.md         → Step 실행 프롬프트
 prompts/critic/checkpoint_X.md       → 체크포인트 리뷰 프롬프트
+scripts/length_check.py             → STEP 8 전후 씬 수·공백 제외 글자 수·씬당 글자 수 비교
 projects/{name}/config.yaml          → 프로젝트 설정
 projects/{name}/state.json           → 진행 상태
 projects/{name}/input/               → 입력 파일
