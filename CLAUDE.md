@@ -15,7 +15,7 @@ Four agents, strict separation of concerns:
 | **Writer** | Screenwriter — image system, character design, treatment, scene list, first draft | 3, 4, 5, 6, 7 |
 | **Critic** | Script doctor — structural diagnosis, subtext detection, image system consistency, visual revision | Checkpoints A/B/C pre-review, Step 8 |
 
-**Design principle**: Writer never evaluates its own output (self-confirmation bias). Critic reviews first, then Human decides.
+**Design principle**: Writer never evaluates its own output (self-confirmation bias). Critic reviews first, then Human decides. Critic reviews (checkpoints A/B/C, STEP 8 diagnosis) run in a **separate session** — a fresh sub-agent that has not seen the conversation — not as a persona switch in the same session (`prompts/orchestrator.md` 3-a).
 
 ## Workflow Pipeline
 
@@ -26,7 +26,7 @@ STEP 2  [Analyst]  Beat sheet (15 beats, Snyder-based)
         [Critic → Human]  Checkpoint A — Structure locked
 STEP 3  [Writer]   Image system design
 STEP 4  [Writer]   Character redesign
-        [Critic → Human]  Checkpoint B — Visual strategy & characters locked
+        [Critic]          Checkpoint B — Visual strategy & characters: automatic check (waits for Human only if not a clean pass)
 STEP 5  [Writer]   Treatment (15-20 pages)
 STEP 6  [Writer]   Scene list (70-85 scenes for 90min, derived from treatment)
         [Critic → Human]  Checkpoint C — Pre-draft final review
@@ -56,7 +56,7 @@ STEP 8  [Critic → Writer]  Visual revision (Linda Seger process)
 - McKee: Image systems must be subliminal — if the audience notices the symbol consciously, it's preaching
 - Action lines: max 3-4 lines
 - Present tense, active voice, strong verbs
-- Show don't tell: "He is lonely" → "He eats a convenience store lunch box alone"
+- 보여주고 설명하지 않는다: 감정 이름 대신 인물의 관계와 처지가 드러나는 관찰 가능한 행동을 쓴다.
 
 ## Core Analysis Framework (STEP 0)
 
@@ -167,11 +167,13 @@ revision_targets: number[]  # Step numbers to revise
 ### 체크포인트 실행 방법
 
 체크포인트(A/B/C) 진입 시:
-1. `prompts/critic/checkpoint_X.md` 읽기
-2. 해당 Step 산출물 + 체크리스트로 Critic 리뷰 생성
-3. `projects/{name}/output/checkpoint_X_review.md` 저장
-4. 사용자에게 리뷰 결과 제시 + 승인/수정/중단 선택 요청
+1. Critic 리뷰를 **독립 세션(서브에이전트)**에 맡긴다 — 넘길 것과 넘기지 않을 것은 `prompts/orchestrator.md` 3-a
+2. 서브에이전트가 `prompts/critic/system.md` + `prompts/critic/checkpoint_X.md`를 읽고 리뷰를 생성해 `projects/{name}/output/checkpoint_X_review.md`에 저장
+3. A·C: 사용자에게 리뷰 결과 제시 + 승인/수정/중단 선택 요청
+4. B: 자동 점검 (`prompts/orchestrator.md` 3-b). `pass`이고 Critic이 권장안에 동의하면 알림만 보내고 STEP 5로 진행, 아니면 A·C처럼 사용자 결정을 기다린다
 5. 수정 시: 피드백 반영하여 해당 Step 재실행 → 후속 Step 캐스케이딩
+
+STEP 8의 Critic 진단(Phase 1)도 독립 세션이 한다. Writer 반영(Phase 2)은 본 세션에서 한다.
 
 ### STEP 7 특별 규칙 (막별 분할 집필)
 
@@ -195,6 +197,7 @@ prompts/orchestrator.md              → 전체 실행 흐름
 prompts/{agent}/system.md            → 에이전트 페르소나
 prompts/{agent}/step_XX_*.md         → Step 실행 프롬프트
 prompts/critic/checkpoint_X.md       → 체크포인트 리뷰 프롬프트
+scripts/length_check.py             → STEP 8 전후 씬 수·공백 제외 글자 수·씬당 글자 수 비교
 projects/{name}/config.yaml          → 프로젝트 설정
 projects/{name}/state.json           → 진행 상태
 projects/{name}/input/               → 입력 파일
