@@ -101,6 +101,8 @@ projects/                            # 프로젝트별 작업 디렉토리 (.git
 
 ## Quick Start
 
+로컬에 Python·Claude Code 환경을 세팅하기 전에 웹에서 9단계 워크플로우를 먼저 돌려보려면 [브라우저에서 시놉시스 → 시나리오 워크플로우 바로 실행하기](https://socialistic.ai/ko/skill/synopsis-to-scenario-2cdb91?utm_source=github&utm_medium=readme&utm_campaign=20261206-non-english-novel-writing&utm_content=hyperlink)를 이용할 수 있습니다 (CC BY-NC-SA 4.0 출처 표시·비상업적 용도).
+
 ### 0. Python 환경 준비
 
 저장소 루트에서 실행합니다 (클라우드/Linux/macOS 기준).
