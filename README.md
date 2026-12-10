@@ -8,6 +8,8 @@
 
 2편의 상업 영화를 제작했고, 10년간 영화 투자 업계에 종사했던 20년차 영화인(비개발자)이 바이브 코딩으로 만든 프로그램입니다.
 
+> **이미 쓴 시나리오를 점검하고 싶다면** — 이 엔진을 만든 영화인이 시나리오 평가 도구도 만들었습니다. 무료 자가진단은 14문항이고, 가입이나 원고 업로드 없이 3분이면 끝납니다. → [cinemasero.com/diagnosis](https://cinemasero.com/diagnosis?utm_source=github&utm_medium=referral&utm_content=readme)
+
 ## Architecture
 
 ```
