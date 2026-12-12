@@ -103,6 +103,8 @@ The workflow can run without these files; the prompts contain standalone instruc
 
 ## Quick Start
 
+If you want to try the 9-step workflow in your browser before setting up Python and a local LLM coding environment, you can [run the Synopsis to Screenplay workflow online](https://socialistic.ai/en/skill/synopsis-to-scenario-2cdb91?utm_source=github&utm_medium=readme&utm_campaign=20261206-non-english-novel-writing&utm_content=hyperlink) (CC BY-NC-SA 4.0, attribution / non-commercial).
+
 ### 0. Set up Python
 
 Run these commands from the repository root (Cloud, Linux, or macOS):
